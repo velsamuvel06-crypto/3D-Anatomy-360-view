@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXT GEN</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #081321;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #101f32;
+    border-bottom: 1px solid #24364b;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #35d6c5;
+}
+
+.logo span {
+    color: white;
+}
+
+.hero {
+    padding: 55px 7% 30px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #35d6c5;
+}
+
+.hero p {
+    color: #9aafc3;
+    line-height: 1.7;
+}
+
+.search {
+    margin-top: 25px;
+    width: 100%;
+    max-width: 450px;
+    padding: 14px 18px;
+    border: 1px solid #344960;
+    border-radius: 10px;
+    background: #14263a;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.search:focus {
+    border-color: #35d6c5;
+}
+
+.section {
+    padding: 20px 7% 60px;
+}
+
+.section h2 {
+    margin-bottom: 25px;
+    font-size: 23px;
+}
+
+.system-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.system-card {
+    background: #14263a;
+    border: 1px solid #263e55;
+    border-radius: 15px;
+    padding: 23px;
+    cursor: pointer;
+    transition: 0.25s;
+    min-height: 165px;
+}
+
+.system-card:hover {
+    transform: translateY(-5px);
+    border-color: #35d6c5;
+    background: #19364a;
+}
+
+.system-icon {
+    font-size: 35px;
+    margin-bottom: 17px;
+}
+
+.system-card h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.system-card p {
+    color: #9aafc3;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.open-text {
+    color: #35d6c5;
+    font-size: 12px;
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101f32;
+    color: #91a4b8;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .system-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    .hero {
+        padding: 40px 5% 20px;
+    }
+
+    .section {
+        padding: 20px 5% 40px;
+    }
+
+    .system-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .system-card {
+        padding: 16px;
+        min-height: 155px;
+    }
+
+    .system-card h3 {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 350px) {
+    .system-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NEXTGEN <span>ANATOMY</span> 3D</div>
+    <div>🧬 Learning Portal</div>
+</header>
+
+<section class="hero">
+    <h1><ion-icon name="person-sharp"></ion-icon>ANATOMY<span> 360°</span></h1>
+    <p>
+        Interactive 3D Human Anatomy Learning Platform.
+        Select a body system and explore its structures.
+    </p>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="Search body systems..."
+        oninput="searchSystems()"
+    >
+</section>
+
+<section class="section">
+    <h2>Human Body Systems (12)</h2>
+    <div class="system-grid" id="systemGrid"></div>
+</section>
+
+<footer>
+    MEDANATOMY 3D | Medical Coding Learning Platform
+</footer>
+
+<script>
+
+// EDIT YOUR SYSTEM DETAILS AND 3D LINKS HERE
+
+const systems = [
+     {
+        name: "Digestive System",
+        icon: "🫃",
+        description: "Stomach, intestines and digestion.",
+        link: "https://share.google/Zb5XASbHA9n9vwLOW"
+    },
+     {
+        name: "Respiratory System",
+        icon: "🫁",
+        description: "Lungs and breathing structures.",
+        link: "https://www.msdmanuals.com/home/multimedia/3dmodel/breathing-dynamics"
+    },
+    {
+        name: "Cardiovascular System",
+        icon: "❤️",
+        description: "Heart, blood and blood vessels.",
+        link: "https://avhol.com/simulation/anatomy-of-human-heart-3d-model/"
+    },
+    {
+        name: "Lymphatic System",
+        icon: "🔬",
+        description: "Lymph vessels and lymph nodes.",
+        link: "https://bloodcancerunited.org/lymph-node-anatomy-3d-model"
+    },
+     {
+        name: "Integumentary System",
+        icon: "🖐️",
+        description: "Skin, hair and nails.",
+        link: "https://sketchfab.com/3d-models/integumentary-systemskin-927ec094c29644ef8bff1538b4744579"
+    },
+    {
+        name: "Urinary System",
+        icon: "🫘",
+        description: "Kidneys, bladder and urinary tract.",
+        link: "https://www.msdmanuals.com/home/multimedia/3dmodel/urinary-system"
+    },
+    {
+        name: "Female Reproductive System",
+        icon: "🧫",
+        description: "Male reproductive organs.",
+        link: "https://sketchfab.com/UoB_Anatomy/collections/female-reproductive-system-8299c1a9ac364f4abd2921bf7d9a4474"
+    },
+    {
+        name: "Male Reproductive System",
+        icon: "🧫",
+        description: "Male reproductive organs.",
+        link: "https://www.msdmanuals.com/home/multimedia/3dmodel/male-reproductive-system"
+    },
+    {
+        name: "Endocrine System",
+        icon: "🧬",
+        description: "Hormones and endocrine glands.",
+        link: "https://www.msdmanuals.com/professional/multimedia/3dmodel/male-endocrine-system"
+    },
+    {
+        name: "Muscular System",
+        icon: "💪",
+        description: "Muscles and body movements.",
+        link: "https://www.msdmanuals.com/home/multimedia/3dmodel/muscular-system"
+    },
+    {
+        name: "Skeletal System",
+        icon: "🦴",
+        description: "Bones, joints and human skeleton.",
+        link: "https://www.msdmanuals.com/home/multimedia/3dmodel/skeletal-system"
+    },
+     {
+        name: "Nose,Thorat Ear",
+        icon: "👂👃🗣️",
+        description: "Human nose ear thorat",
+        link:"https://www.msdmanuals.com/home/multimedia/3dmodel/mouth-nose-and-throat"
+         
+    },
+     {
+        name: "Ear",
+        icon: "👂",
+        description: "Ear",
+        link:"https://www.msdmanuals.com/professional/multimedia/3dmodel/middle-ear-and-inner-ear"
+         
+    },     
+    {
+        name: "Opthalmology System",
+        icon: "👁️",
+        description: "human eye",
+        link: "https://www.msdmanuals.com/professional/multimedia/3dmodel/eye-anterior-and-posterior-chambers"
+    },
+   
+    {
+        name: "Nervous System",
+        icon: "🧠",
+        description: "Brain, spinal cord and nerves.",
+        link: "https://human.biodigital.com/viewer/?id=4Oli"
+    },
+     
+];
+
+const grid = document.getElementById("systemGrid");
+
+function displaySystems(data) {
+    grid.innerHTML = "";
+
+    data.forEach((system) => {
+        const card = document.createElement("div");
+        card.className = "system-card";
+
+        const icon = document.createElement("div");
+        icon.className = "system-icon";
+        icon.textContent = system.icon;
+
+        const title = document.createElement("h3");
+        title.textContent = system.name;
+
+        const description = document.createElement("p");
+        description.textContent = system.description;
+
+        const open = document.createElement("div");
+        open.className = "open-text";
+        open.textContent = "EXPLORE 3D MODEL →";
+
+        card.append(icon, title, description, open);
+
+        card.addEventListener("click", () => {
+            if (system.link.trim() !== "") {
+                window.open(system.link, "_blank");
+            } else {
+                alert("3D model link not added yet!");
+            }
+        });
+
+        grid.appendChild(card);
+    });
+}
+
+function searchSystems() {
+    const value = document.getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = systems.filter(system =>
+        system.name.toLowerCase().includes(value)
+    );
+
+    displaySystems(filtered);
+}
+
+displaySystems(systems);
+
+</script>
+
+</body>
+</html>
